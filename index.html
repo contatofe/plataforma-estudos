@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var t = localStorage.getItem('estudos:tema');
+      if (t === 'light' || t === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = t;
+        document.documentElement.dataset.theme = t;
+      }
+    } catch (e) {}
+  </script>
+  <title>Minha Plataforma de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+  <link rel="stylesheet" href="app/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <button id="btn-menu" class="icon-btn" type="button" aria-label="Abrir índice" aria-expanded="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="15" y2="17"></line>
+      </svg>
+    </button>
+    <a class="marca" href="#/">
+      <span class="marca-monograma" aria-hidden="true">§</span>
+      <span class="marca-texto">Estudos</span>
+    </a>
+    <span class="topo-folio" id="topo-folio" aria-live="polite"></span>
+    <span class="espaco"></span>
+    <button id="btn-foco" class="icon-btn" type="button" title="Modo foco (ocultar índice)" aria-label="Alternar modo foco" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16"></rect>
+        <line x1="9" y1="4" x2="9" y2="20"></line>
+      </svg>
+    </button>
+    <button id="btn-tema" class="icon-btn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+      <svg class="icone-escuro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+      <svg class="icone-claro" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+    </button>
+    <div class="progresso-leitura" id="progresso-leitura" aria-hidden="true"></div>
+  </header>
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <div class="layout">
+    <nav class="lateral" id="lateral" aria-label="Capítulos"></nav>
+    <main class="conteudo"><div class="pagina" id="pagina"></div></main>
+  </div>
+  <script src="cursos/indice.js"></script>
+  <script src="app/viz.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>
